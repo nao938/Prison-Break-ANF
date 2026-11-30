@@ -119,7 +119,8 @@ let Fscene2 = function () { // Début Fscene2
 
 
  let Fscene02 = function () { // Début Fscene02
-          Fstop()
+          Fstop();
+          FpauseZIK()
           // Jouer son splash.mp3
           Fplay('fin.mp4')
 
@@ -252,7 +253,8 @@ let Fscene5 = function () { // Début Fscene5
         } // fin Fscene6
 
   let Fscene06 = function () { // Début Fscene06
-          Fstop()
+          Fstop();
+          FpauseZIK()
           // Jouer son splash.mp3
           Fplay('fin.mp4')
 
@@ -279,7 +281,8 @@ let Fscene5 = function () { // Début Fscene5
 
 
 let Fscene006 = function () { // Début Fscene006
-          Fstop()
+          Fstop();
+          FpauseZIK()
           // Jouer son splash.mp3
           Fplay('fin.mp4')
 
@@ -333,7 +336,7 @@ let Fscene8 = function () { // Début Fscene8
 let Fscene9 = function () { // Début Fscene8
          Fstop()
           // Jouer son splash.mp3
-          Fplay('coeur.mp3')
+          Fplay('tictac.mp3')
 
           let shtml = '<div>'
           shtml += '<p>Le badge te permet d’accéder aux caméras. Tu peux les désactiver pour avancer plus discrètement. </p>'
@@ -357,7 +360,8 @@ let Fscene9 = function () { // Début Fscene8
 
 
 let Fscene09 = function () { // Début Fscene09
-          Fstop()
+          Fstop();
+          FpauseZIK()
           // Jouer son splash.mp3
           Fplay('alarme.mp3')
 
@@ -385,7 +389,7 @@ let Fscene09 = function () { // Début Fscene09
 let Fscene10 = function () { // Début Fscene10
           Fstop()
           // Jouer son splash.mp3
-          Fplay('succes.mp3')
+          Fplay('reussi.mp3')
 
           let shtml = '<div>'
           shtml += '<p> Ouf ! Tu as évité de déclencher l\'alarme. Bon il n\'y a plus rien dans le bureau.</p>'
@@ -436,7 +440,7 @@ let Fscene11 = function () { // Début Fscene11
 let Fscene12 = function () { // Début Fscene12
           Fstop()
           // Jouer son splash.mp3
-          Fplay('succes.mp3')
+          Fplay('reussi.mp3')
 
           let shtml = '<div>'
           shtml += '<p> Tu as réussi à passer sans être repéré ! (-1 min)  </p>'
@@ -486,7 +490,8 @@ let Fscene012 = function () { // Début Fscene012
 
 
 let Fscene13 = function () { // Début Fscene13
-          Fstop()
+          Fstop();
+          FpauseZIK()
           // Jouer son splash.mp3
           Fplay('alarme.mp3')
 
@@ -513,7 +518,7 @@ let Fscene13 = function () { // Début Fscene13
         let Fscene14 = function () { // Début Fscene14
           Fstop()
           // Jouer son splash.mp3
-          Fplay('clairon.mp3')
+          Fplay('reussi.mp3')
 
           let shtml = '<div>'
           shtml += '<p> En examinant la porte tu trouves un lecteur de badge sur la porte. </p>'
@@ -541,7 +546,7 @@ let Fscene13 = function () { // Début Fscene13
         let Fscene15 = function () { // Début Fscene11
           Fstop()
           // Jouer son splash.mp3
-          Fplay('clairon.mp3')
+          Fplay('victoire.mp3')
 
           let shtml = '<div>'
           shtml += '<p> Bravo ! Grâce au badge récuperé précedemment tu as pu ouvrir la porte et sortir de la prison. Tu es Libre !!</p>'
@@ -569,7 +574,7 @@ let Fscene13 = function () { // Début Fscene13
         let Fscene16 = function () { // Début Fscene16
           Fstop()
           // Jouer son splash.mp3
-          Fplay('clairon.mp3')
+          Fplay('coeur.mp3')
 
           let shtml = '<div>'
           shtml += '<p> Tu entres dans un local rempli de cartons. Tu aperçois une lampe torche et un plan d’évacuation. Soudain, tu entends des pas derrière toi. </p>'
@@ -596,7 +601,7 @@ let Fscene13 = function () { // Début Fscene13
         let Fscene17 = function () { // Début Fscene17
           Fstop()
           // Jouer son splash.mp3
-          Fplay('clairon.mp3')
+          Fplay('succes.mp3')
 
           let shtml = '<div>'
           shtml += '<p> La lampe pourra peut-être te servir après. (-30sec) </p>'
@@ -618,9 +623,10 @@ let Fscene13 = function () { // Début Fscene13
         } // fin Fscene17
 
         let Fscene017 = function () { // Début Fscene017
-          Fstop()
+          Fstop();
+          FpauseZIK()
           // Jouer son splash.mp3
-          Fplay('clairon.mp3')
+          Fplay('fin.mp3')
 
           let shtml = '<div>'
           shtml += '<p> Tu as mis trop de temps. Un surveillant est entré dans le local. </p>'
@@ -644,7 +650,8 @@ let Fscene13 = function () { // Début Fscene13
 
 
         let Fscene18 = function () { // Début Fscene18
-          Fstop()
+          Fstop();
+          FpauseZIK()
           // Jouer son splash.mp3
           Fplay('alarme.mp3')
 
@@ -672,11 +679,15 @@ let Fscene13 = function () { // Début Fscene13
 
         // Debut de Fscene1 
         let Fscene1 = function () {
-        
-          
+        $('audio').each(function(){ 
+          this.pause ();
+          this.currentTime=0;});
+
+          Fstop ();
+          FstopZIK ();
 
           var shtml = '<div>'
-          shtml += '<p>Evadez-vous en <u>10 minutes</u> <p>'
+          shtml += '<p>Evadez-vous en <u>10 minutes</u> !<p>'
           shtml += '<hr/>'
           shtml += '<center><img src="prisonnier.jpg"></center>'
           shtml += '</div>'
