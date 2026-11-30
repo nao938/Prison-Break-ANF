@@ -29,7 +29,7 @@
         console.log('*** JQuery ' + $.fn.jquery + ' prêt ***')
 
         // variables du jeu
-        let jsLargeur = 450
+        let jsLargeur = 400
          
         // Fplay
         let Fplay = function (Pfile) {  // Début fonction Fplay
@@ -89,6 +89,7 @@
 
         // Fscene2
 let Fscene2 = function () { // Début Fscene2
+   let jsLargeur = 400
         Fstop()
           FplayZIK()  
           // Jouer son splash.mp3
@@ -544,7 +545,8 @@ let Fscene13 = function () { // Début Fscene13
 
 
         let Fscene15 = function () { // Début Fscene11
-          Fstop()
+          Fstop();
+          FpauseZIK()
           // Jouer son splash.mp3
           Fplay('victoire.mp3')
 
