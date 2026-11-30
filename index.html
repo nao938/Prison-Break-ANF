@@ -26,6 +26,8 @@
     $(document).ready(
       function () {
 
+        console.log('*** JQuery ' + $.fn.jquery + ' prêt ***')
+
         // variables du jeu
         let jsLargeur = 400
          
@@ -117,7 +119,7 @@ let Fscene2 = function () { // Début Fscene2
 
 
  let Fscene02 = function () { // Début Fscene02
-          
+          Fstop()
           // Jouer son splash.mp3
           Fplay('fin.mp4')
 
@@ -144,7 +146,7 @@ let Fscene2 = function () { // Début Fscene2
 
 
 let Fscene3 = function() { // Début Fscene3
-  
+          Fstop()
           // Jouer son splash.mp3
           Fplay('succes.mp3')
 
@@ -170,14 +172,14 @@ let Fscene3 = function() { // Début Fscene3
         }
 
 let Fscene4 = function () { // Début Fscene4
-          
+          Fstop()
           // Jouer son splash.mp3
           Fplay('porte.m4a')
 
           let shtml = '<div>'
           shtml += '<p> Parfait, la porte est ouverte. </p>'
           shtml += '<hr/>'
-          shtml += '<center><img src="ouvert.jpg"></center>'
+          shtml += '<center><img src="porte1.png"></center>'
           shtml += '</div>'
 
           oBouton = {
@@ -197,9 +199,9 @@ let Fscene4 = function () { // Début Fscene4
 
 
 let Fscene5 = function () { // Début Fscene5
-          
+          Fstop()
           // Jouer son splash.mp3
-          Fplay('coeur.mp3')
+          Fplay('tictac.mp3')
 
           let shtml = '<div>'
           shtml += '<p>Sortie de la cellule, le couloir est toujours vide, 2 chemins possibles !</p>'
@@ -224,10 +226,10 @@ let Fscene5 = function () { // Début Fscene5
 
 
  let Fscene6 = function () { // Début Fscene6
-          
+        Fstop()
           // Jouer son splash.mp3
           Fplay('ordi.mp3')
-
+          
           let shtml = '<div>'
           shtml += '<p>Dans le bureau, un trousseau de clé est accroché au mur et une armoire métallique est entrouverte.</p>'
           shtml += '<hr/>'
@@ -250,7 +252,7 @@ let Fscene5 = function () { // Début Fscene5
         } // fin Fscene6
 
   let Fscene06 = function () { // Début Fscene06
-          
+          Fstop()
           // Jouer son splash.mp3
           Fplay('fin.mp4')
 
@@ -277,7 +279,7 @@ let Fscene5 = function () { // Début Fscene5
 
 
 let Fscene006 = function () { // Début Fscene006
-          
+          Fstop()
           // Jouer son splash.mp3
           Fplay('fin.mp4')
 
@@ -304,7 +306,7 @@ let Fscene006 = function () { // Début Fscene006
 
 
 let Fscene8 = function () { // Début Fscene8
-          
+          Fstop()
           // Jouer son splash.mp3
           Fplay('succes.mp3')
 
@@ -329,7 +331,7 @@ let Fscene8 = function () { // Début Fscene8
         } // fin Fscene8
 
 let Fscene9 = function () { // Début Fscene8
-         
+         Fstop()
           // Jouer son splash.mp3
           Fplay('coeur.mp3')
 
@@ -355,9 +357,9 @@ let Fscene9 = function () { // Début Fscene8
 
 
 let Fscene09 = function () { // Début Fscene09
-          
+          Fstop()
           // Jouer son splash.mp3
-          Fplay('clairon.mp3')
+          Fplay('alarme.mp3')
 
           let shtml = '<div>'
           shtml += '<p>En voulant désactiver les caméras tu as appuyé sur le mauvais bouton et une alarme s’est enclenché.</p>'
@@ -381,7 +383,7 @@ let Fscene09 = function () { // Début Fscene09
         } // fin Fscene09
 
 let Fscene10 = function () { // Début Fscene10
-          
+          Fstop()
           // Jouer son splash.mp3
           Fplay('succes.mp3')
 
@@ -405,7 +407,7 @@ let Fscene10 = function () { // Début Fscene10
         } // fin Fscene10
 
 let Fscene11 = function () { // Début Fscene11
-          
+          Fstop()
           // Jouer son splash.mp3
           Fplay('tictac.mp3')
 
@@ -432,7 +434,7 @@ let Fscene11 = function () { // Début Fscene11
 
 
 let Fscene12 = function () { // Début Fscene12
-          
+          Fstop()
           // Jouer son splash.mp3
           Fplay('succes.mp3')
 
@@ -456,7 +458,7 @@ let Fscene12 = function () { // Début Fscene12
         } // fin Fscene11
 
 let Fscene012 = function () { // Début Fscene012
-          
+          Fstop()
           // Jouer son splash.mp3
           Fplay('nuit.mp3')
 
@@ -484,9 +486,9 @@ let Fscene012 = function () { // Début Fscene012
 
 
 let Fscene13 = function () { // Début Fscene13
-          
+          Fstop()
           // Jouer son splash.mp3
-          Fplay('clairon.mp3')
+          Fplay('alarme.mp3')
 
           let shtml = '<div>'
           shtml += '<p> T\'y était preque. Dommage que le projecteur t\'ai repéré</p>'
@@ -509,7 +511,7 @@ let Fscene13 = function () { // Début Fscene13
         } // fin Fscene13
 
         let Fscene14 = function () { // Début Fscene14
-          
+          Fstop()
           // Jouer son splash.mp3
           Fplay('clairon.mp3')
 
@@ -537,7 +539,7 @@ let Fscene13 = function () { // Début Fscene13
 
 
         let Fscene15 = function () { // Début Fscene11
-          
+          Fstop()
           // Jouer son splash.mp3
           Fplay('clairon.mp3')
 
@@ -565,7 +567,7 @@ let Fscene13 = function () { // Début Fscene13
 
 
         let Fscene16 = function () { // Début Fscene16
-          
+          Fstop()
           // Jouer son splash.mp3
           Fplay('clairon.mp3')
 
@@ -592,7 +594,7 @@ let Fscene13 = function () { // Début Fscene13
         } // fin Fscene16
 
         let Fscene17 = function () { // Début Fscene17
-          
+          Fstop()
           // Jouer son splash.mp3
           Fplay('clairon.mp3')
 
@@ -616,7 +618,7 @@ let Fscene13 = function () { // Début Fscene13
         } // fin Fscene17
 
         let Fscene017 = function () { // Début Fscene017
-          
+          Fstop()
           // Jouer son splash.mp3
           Fplay('clairon.mp3')
 
@@ -642,9 +644,9 @@ let Fscene13 = function () { // Début Fscene13
 
 
         let Fscene18 = function () { // Début Fscene18
-          
+          Fstop()
           // Jouer son splash.mp3
-          Fplay('clairon.mp3')
+          Fplay('alarme.mp3')
 
           let shtml = '<div>'
           shtml += '<p> En traversant le couloir pour rejoindre l\'escalier la caméra t\'a repéré. L\'alarme s\'est déclenchée.</p>'
