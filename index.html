@@ -29,8 +29,24 @@
         console.log('*** JQuery ' + $.fn.jquery + ' prêt ***')
 
         // variables du jeu
-        let jsLargeur = 400
+        let jsLargeur = 380
          
+        let jsTemps = 600;
+
+      $('body').append('<div id="idTemps">10:00</div>');
+      $('#idTemps').css({
+      position: 'fixed',
+      top: '20px',
+      right: '20px',
+      background: 'black',
+      color: 'red',
+      fontSize: '30px',
+      fontWeight: 'bold',
+      padding: '10px 20px',
+      borderRadius: '10px',
+      zIndex: 99999
+      });
+
         // Fplay
         let Fplay = function (Pfile) {  // Début fonction Fplay
           let oAudio = $('<audio autoplay id= "idFX"    > <source src="' + Pfile + '"></audio>')
@@ -86,14 +102,28 @@
           oBT.on('click', FpauseZIK)
         } //fin FplayZIK
 
+       function Ftemps(Psecondes) {
+      jsTemps = Math.max(0, jsTemps - Psecondes);
+
+      let minutes = Math.floor(jsTemps / 60);
+      let secondes = jsTemps % 60;
+
+      $('#idTemps').text(
+      String(minutes).padStart(2, '0') + ':' +
+      String(secondes).padStart(2, '0')
+      );
+
+}
+
 
         // Fscene2
 let Fscene2 = function () { // Début Fscene2
-   let jsLargeur = 400
+
         Fstop()
           FplayZIK()  
           // Jouer son splash.mp3
           Fplay('tictac.mp3')
+        
         
 
           let shtml = '<div>'
@@ -101,18 +131,19 @@ let Fscene2 = function () { // Début Fscene2
           shtml += '<hr/>'
           shtml += '<center><img src="cellule.jpg"></center>'
           shtml += '</div>'
-
+          
           oBouton = {
             // Bouton recommence
           'Tenter d\'ouvrir la porte ' : function() { $(this).on('dialogclose', Fscene02).dialog('close').dialog('destroy').remove() } ,
           'Fouiller la cellule': function() { $(this).on('dialogclose', Fscene3).dialog('close').dialog('destroy').remove() } ,
-          'Examiner la serrure'  : function() { $('<div> Tu as remarqué que la serrure était fragile. (-1min30) </div>').dialog() } ,
+          'Examiner la serrure'  : function() { Ftemps (90) ; $('<div> Tu as remarqué que la serrure était fragile. (-1min30) </div>').dialog() } ,
         }
 
           oOption = {
             buttons: oBouton,
             title: 'Réflexion...',
-            show: { effect: 'blind' }
+            show: { effect: 'blind' },
+            width: jsLargeur
           }
 
           $(shtml).dialog(oOption)
@@ -140,7 +171,8 @@ let Fscene2 = function () { // Début Fscene2
           oOption = {
             buttons: oBouton,
             title: 'GAME OVER',
-            show: { effect: 'blind' }
+            show: { effect: 'blind' },
+             width: jsLargeur
           }
 
           $(shtml).dialog(oOption)
@@ -193,7 +225,8 @@ let Fscene4 = function () { // Début Fscene4
           oOption = {
             buttons: oBouton,
             title: 'Vite !',
-            show: { effect: 'blind' }
+            show: { effect: 'blind' },
+             width: jsLargeur
           }
 
           $(shtml).dialog(oOption)
@@ -214,7 +247,7 @@ let Fscene5 = function () { // Début Fscene5
           oBouton = {
             // Bouton 
           'Aller au bureau de surveillance ' : function() { $(this).on('dialogclose', Fscene6).dialog('close').dialog('destroy').remove() } ,
-          'Descendre au sous-sol ': function() { $(this).on('dialogclose', Fscene7).dialog('close').dialog('destroy').remove() } ,
+          'Descendre au sous-sol ': function() { $(this).on('dialogclose', Fscene19).dialog('close').dialog('destroy').remove() } ,
         }
 
           oOption = {
@@ -247,7 +280,8 @@ let Fscene5 = function () { // Début Fscene5
           oOption = {
             buttons: oBouton,
             title: 'Bureau de surveillance',
-            show: { effect: 'blind' }
+            show: { effect: 'blind' },
+             width: jsLargeur
           }
 
           $(shtml).dialog(oOption)
@@ -274,7 +308,8 @@ let Fscene5 = function () { // Début Fscene5
           oOption = {
             buttons: oBouton,
             title: 'GAME OVER',
-            show: { effect: 'blind' }
+            show: { effect: 'blind' },
+             width: jsLargeur
           }
 
           $(shtml).dialog(oOption)
@@ -302,7 +337,8 @@ let Fscene006 = function () { // Début Fscene006
           oOption = {
             buttons: oBouton,
             title: 'GAME OVER',
-            show: { effect: 'blind' }
+            show: { effect: 'blind' },
+             width: jsLargeur
           }
 
           $(shtml).dialog(oOption)
@@ -381,7 +417,8 @@ let Fscene09 = function () { // Début Fscene09
           oOption = {
             buttons: oBouton,
             title: 'GAME OVER',
-            show: { effect: 'blind' }
+            show: { effect: 'blind' },
+             width: jsLargeur
           }
 
           $(shtml).dialog(oOption)
@@ -431,7 +468,8 @@ let Fscene11 = function () { // Début Fscene11
           oOption = {
             buttons: oBouton,
             title: 'Couloir de surveillance',
-            show: { effect: 'blind' }
+            show: { effect: 'blind' },
+             width: jsLargeur
           }
 
           $(shtml).dialog(oOption)
@@ -456,7 +494,8 @@ let Fscene12 = function () { // Début Fscene12
           oOption = {
             buttons: oBouton,
             title: 'Bien joué !',
-            show: { effect: 'blind' }
+            show: { effect: 'blind' },
+            
           }
 
           $(shtml).dialog(oOption)
@@ -482,7 +521,8 @@ let Fscene012 = function () { // Début Fscene012
           oOption = {
             buttons: oBouton,
             title: 'Cour extérieure',
-            show: { effect: 'blind' }
+            show: { effect: 'blind' },
+             width: jsLargeur
           }
 
           $(shtml).dialog(oOption)
@@ -510,7 +550,8 @@ let Fscene13 = function () { // Début Fscene13
           oOption = {
             buttons: oBouton,
             title: 'GAME OVER',
-            show: { effect: 'blind' }
+            show: { effect: 'blind' },
+             width: jsLargeur
           }
 
           $(shtml).dialog(oOption)
@@ -594,7 +635,8 @@ let Fscene13 = function () { // Début Fscene13
           oOption = {
             buttons: oBouton,
             title: 'Suspense...',
-            show: { effect: 'blind' }
+            show: { effect: 'blind' },
+             width: jsLargeur
           }
 
           $(shtml).dialog(oOption)
@@ -677,7 +719,116 @@ let Fscene13 = function () { // Début Fscene13
           $(shtml).dialog(oOption)
         } // fin Fscene18
 
+ let Fscene19 = function () { // Début Fscene19
+          Fstop();
+          FpauseZIK()
+          // Jouer son splash.mp3
+          Fplay('alarme.mp3')
 
+          let shtml = '<div>'
+          shtml += '<p> Arrivé dans un sous-sol sombre et humide. Devant toi se trouve une porte métallique, une vieille armoire et des cartons empilés. </p>'
+          shtml += '<hr/>'
+          shtml += '<center><img src="sous-sol.png"></center>'
+          shtml += '</div>'
+
+          oBouton = {
+            // Bouton 
+           'Examiner la porte' : function() { $(this).on('dialogclose', Fscene20).dialog('close').dialog('destroy').remove() } ,
+          'Fouiller l\'armoire ': function() { $('<div> Il n\'y a rien dedans ! (-30 sec) </div>') .dialog() },
+          'Déplacer les cartons': function() { $(this).on('dialogclose', Fscene019).dialog('close').dialog('destroy').remove() } 
+          }
+          oOption = {
+            buttons: oBouton,
+            title: 'Que faire ? ',
+            show: { effect: 'blind' },
+             width: jsLargeur
+          }
+
+          $(shtml).dialog(oOption)
+        } // fin Fscene19
+
+    let Fscene019 = function () { // Début Fscene017
+          Fstop();
+          FpauseZIK()
+          // Jouer son splash.mp3
+          Fplay('fin.mp3')
+
+          let shtml = '<div>'
+          shtml += '<p> En déplçant les cartons tout c\'est effondré et les surveillants t\'ont attrapé ! </p>'
+          shtml += '<hr/>'
+          shtml += '<center><img src="repéré.png"></center>'
+          shtml += '</div>'
+
+          oBouton = {
+            // Bouton 
+          'Recommencer' : function() { $(this).on('dialogclose', Fscene1).dialog('close').dialog('destroy').remove() } ,
+          'Terminer':  function () { $(this).dialog('close').dialog('destroy').remove() }
+          }
+          oOption = {
+            buttons: oBouton,
+            title: 'GAME OVER',
+            show: { effect: 'blind' },
+            width: jsLargeur
+          }
+
+          $(shtml).dialog(oOption)
+        } // fin Fscene019
+
+        let Fscene20 = function () { // Début Fscene20
+          Fstop();
+          FpauseZIK()
+          // Jouer son splash.mp3
+          Fplay('alarme.mp3')
+
+          let shtml = '<div>'
+          shtml += '<p> "Combien de fois apparaît le chiffre 9 lorsqu\'on écrit tous les nombres de 1 à 100 ? Multiplie ta réponse par 3, puis écrris le résultat deux fois de suite et termine par 09." </p>'
+          shtml += '<hr/>'
+          shtml += '<center><img src="code.png"></center>'
+          shtml += '</div>'
+
+          oBouton = {
+            // Bouton 
+          '606009' : function() { $(this).on('dialogclose', Fscene21).dialog('close').dialog('destroy').remove() } ,
+          '333309 ':  function () { $(this).dialog('close').dialog('destroy').remove() },
+          '303009': function() { $(this).on('dialogclose', Fscene1).dialog('close').dialog('destroy').remove() } 
+          }
+          oOption = {
+            buttons: oBouton,
+            title: 'Enigme...',
+            show: { effect: 'blind' },
+             width: jsLargeur
+          }
+
+          $(shtml).dialog(oOption)
+        } // fin Fscene20
+
+         let Fscene21 = function () { // Début Fscene21
+          Fstop();
+          FpauseZIK()
+          // Jouer son splash.mp3
+          Fplay('alarme.mp3')
+
+          let shtml = '<div>'
+          shtml += '<p> "Bravo le code est correct ! La porte s\'ouvre sur un ancien tunennel, mais un effondrement bloque le passage. </p>'
+          shtml += '<hr/>'
+          shtml += '<center><img src="code.png"></center>'
+          shtml += '</div>'
+
+          oBouton = {
+            // Bouton 
+          'Déplacer les débris' : function() { $(this).on('dialogclose', Fscene1).dialog('close').dialog('destroy').remove() } ,
+          'Examiner les alentours ':  function () { $(this).dialog('close').dialog('destroy').remove() },
+          
+          }
+          oOption = {
+            buttons: oBouton,
+            title: 'Enigme...',
+            show: { effect: 'blind' },
+             width: jsLargeur
+          }
+
+          $(shtml).dialog(oOption)
+        } // fin Fscene21
 
         // Debut de Fscene1 
         let Fscene1 = function () {
@@ -687,6 +838,8 @@ let Fscene13 = function () { // Début Fscene13
 
           Fstop ();
           FstopZIK ();
+          jsTemps = 600;
+          Ftemps (0);
 
           var shtml = '<div>'
           shtml += '<p>Evadez-vous en <u>10 minutes</u> !<p>'
