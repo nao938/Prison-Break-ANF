@@ -186,7 +186,7 @@ let Fscene3 = function() { // Début Fscene3
           Fplay('succes.mp3')
 
         let shtml = '<div>'
-          shtml += '<p> Bingo ! Tu as trouvé une épingle. (-1min30) </p>'
+          shtml += '<p> Parfait ! Tu as trouvé une épingle. (-1min30) </p>'
           shtml += '<hr/>'
           shtml += '<center><img src="épingle.jpg"></center>'
           shtml += '</div>'
@@ -212,7 +212,7 @@ let Fscene4 = function () { // Début Fscene4
           Fplay('porte.m4a')
 
           let shtml = '<div>'
-          shtml += '<p> Parfait, la porte est ouverte. </p>'
+          shtml += '<p> La porte est maintenant ouverte. </p>'
           shtml += '<hr/>'
           shtml += '<center><img src="porte1.png"></center>'
           shtml += '</div>'
@@ -247,7 +247,7 @@ let Fscene5 = function () { // Début Fscene5
 
           oBouton = {
             // Bouton 
-          'Aller au bureau de surveillance ' : function() { $(this).on('dialogclose', Fscene6).dialog('close').dialog('destroy').remove() } ,
+          'Se rendre bureau de surveillance ' : function() { $(this).on('dialogclose', Fscene6).dialog('close').dialog('destroy').remove() } ,
           'Descendre au sous-sol ': function() { $(this).on('dialogclose', Fscene19).dialog('close').dialog('destroy').remove() } ,
         }
 
@@ -324,7 +324,7 @@ let Fscene006 = function () { // Début Fscene006
           Fplay('repéré2.mp3')
 
           let shtml = '<div>'
-          shtml += '<p>En te précipitant, tu as renversé une tasse de café. A cause du bruit, les surveillants ont débarqué.</p>'
+          shtml += '<p>En te précipitant, tu as renversé une tasse de café. A cause du bruit, les surveillants sont arrivés.</p>'
           shtml += '<hr/>'
           shtml += '<center><img src="police2.jpg"></center>'
           shtml += '</div>'
@@ -404,7 +404,7 @@ let Fscene09 = function () { // Début Fscene09
           Fplay('alarme.mp3')
 
           let shtml = '<div>'
-          shtml += '<p>En voulant désactiver les caméras tu as appuyé sur le mauvais bouton et une alarme s’est enclenché.</p>'
+          shtml += '<p>En voulant désactiver les caméras tu as appuyé sur le mauvais bouton et une alarme s’est enclenchée.</p>'
           shtml += '<hr/>'
           shtml += '<center><img src="police2.jpg"></center>'
           shtml += '</div>'
@@ -431,7 +431,7 @@ let Fscene10 = function () { // Début Fscene10
           Fplay('reussi.mp3')
 
           let shtml = '<div>'
-          shtml += '<p> Ouf ! Tu as évité de déclencher l\'alarme. Bon il n\'y a plus rien dans le bureau.</p>'
+          shtml += '<p> Ouf ! Tu as évité de déclencher l\'alarme. Bon, il n\'y a plus rien dans le bureau.</p>'
           shtml += '<hr/>'
           shtml += '<center><img src="sortie.png"></center>'
           shtml += '</div>'
@@ -508,7 +508,7 @@ let Fscene012 = function () { // Début Fscene012
           Fplay('nuit.mp3')
 
           let shtml = '<div>'
-          shtml += '<p> Un projecteur balaie la cour. Le portail de sortie se trouve à quelques mettres et une porte métallique se trouve sur la gauche. </p>'
+          shtml += '<p> Un projecteur balaie la cour. Le portail de sortie se trouve à quelques mètres et une autre porte métallique se trouve sur la droite. </p>'
           shtml += '<hr/>'
           shtml += '<center><img src="cour.png"></center>'
           shtml += '</div>'
@@ -516,7 +516,7 @@ let Fscene012 = function () { // Début Fscene012
           oBouton = {
             // Bouton 
           'Traverser la cour' : function() { $(this).on('dialogclose', Fscene13).dialog('close').dialog('destroy').remove() } , 
-          'Aller à la porte' : function() { $(this).on('dialogclose', Fscene14).dialog('close').dialog('destroy').remove() } , 
+          'Avancer vers la porte métallique' : function() { $(this).on('dialogclose', Fscene14).dialog('close').dialog('destroy').remove() } , 
           
           }
           oOption = {
@@ -593,7 +593,7 @@ let Fscene13 = function () { // Début Fscene13
           Fplay('victoire.mp3')
 
           let shtml = '<div>'
-          shtml += '<p> Bravo ! Grâce au badge récuperé précedemment tu as pu ouvrir la porte et sortir de la prison. Tu es Libre !!</p>'
+          shtml += '<p> Bravo ! Grâce au badge récuperé précedemment tu as pu ouvrir la porte et sortir de la prison. </br> Tu es Libre !!</p>'
           shtml += '<hr/>'
           shtml += '<center><img src="libre.png"></center>'
           shtml += '</div>'
@@ -605,7 +605,7 @@ let Fscene13 = function () { // Début Fscene13
           }
           oOption = {
             buttons: oBouton,
-            title: 'Libérable !',
+            title: 'WELDONE !',
             show: { effect: 'blind' },
             width: jsLargeur
           }
@@ -723,9 +723,7 @@ let Fscene13 = function () { // Début Fscene13
         } // fin Fscene18
 
  let Fscene19 = function () { // Début Fscene19
-          Fstop();
-          FpauseZIK()
-          // Jouer son splash.mp3
+          Fstop()
           Fplay('sous-sol.mp3')
 
           let shtml = '<div>'
@@ -736,7 +734,7 @@ let Fscene13 = function () { // Début Fscene13
 
           oBouton = {
             // Bouton 
-           'S\'approcher de la porte' : function() { $(this).on('dialogclose', Fscene20).dialog('close').dialog('destroy').remove() } ,
+          'S\'approcher de la porte' : function() { $(this).on('dialogclose', Fscene20).dialog('close').dialog('destroy').remove() } ,
           'Fouiller l\'armoire ': function() { $('<div> Il n\'y a rien dedans ! (-30 sec) </div>') .dialog() },
           'Déplacer les cartons': function() { $(this).on('dialogclose', Fscene019).dialog('close').dialog('destroy').remove() } 
           }
@@ -757,7 +755,7 @@ let Fscene13 = function () { // Début Fscene13
           Fplay('repéré2.mp3')
 
           let shtml = '<div>'
-          shtml += '<p> En déplçant les cartons tout c\'est effondré et les surveillants t\'ont attrapé ! </p>'
+          shtml += '<p> En déplaçant les cartons, tout s\'est effondré et les surveillants t\'ont attrapé ! </p>'
           shtml += '<hr/>'
           shtml += '<center><img src="police2.jpg"></center>'
           shtml += '</div>'
@@ -778,9 +776,7 @@ let Fscene13 = function () { // Début Fscene13
         } // fin Fscene019
 
         let Fscene20 = function () { // Début Fscene20
-          Fstop();
-          FpauseZIK()
-          // Jouer son splash.mp3
+          Fstop(),
           Fplay('tictac.mp3')
 
           let shtml = '<div>'
@@ -797,7 +793,7 @@ let Fscene13 = function () { // Début Fscene13
           }
           oOption = {
             buttons: oBouton,
-            title: 'Code de la porte',
+            title: 'Enigme pour ouvrir la porte',
             show: { effect: 'blind' },
              width: jsLargeur
           }
@@ -806,9 +802,7 @@ let Fscene13 = function () { // Début Fscene13
         } // fin Fscene20
 
          let Fscene21 = function () { // Début Fscene21
-          Fstop();
-          FpauseZIK()
-          // Jouer son splash.mp3
+          Fstop(),
           Fplay('reussi.mp3')
 
           let shtml = '<div>'
@@ -819,13 +813,13 @@ let Fscene13 = function () { // Début Fscene13
 
           oBouton = {
             // Bouton 
-          'Se faufiler entre les débris' : function() { $(this).on('dialogclose', Fscene021).dialog('close').dialog('destroy').remove() } ,
-          'Aller vers la fissure':  function() { $(this).on('dialogclose', Fscene22).dialog('close').dialog('destroy').remove() } ,
+          'Déplacer les pierres' : function() { $(this).on('dialogclose', Fscene021).dialog('close').dialog('destroy').remove() } ,
+          'Se rapprocher de la fissure':  function() { $(this).on('dialogclose', Fscene22).dialog('close').dialog('destroy').remove() } ,
           
           }
           oOption = {
             buttons: oBouton,
-            title: 'Enigme réussi !',
+            title: 'Enigme réussie !',
             show: { effect: 'blind' },
              width: jsLargeur
           }
@@ -870,7 +864,7 @@ let Fscene13 = function () { // Début Fscene13
           Fplay('scream.mp3')
 
           let shtml = '<div>'
-          shtml += '<p> En se faufilant un nouvel effondrement c\'est produit. Tu meurs sur le coup. </p>'
+          shtml += '<p> En déplaçant les pierres un effondrement s\'est produit. Tu meurs sur le coup. </p>'
           shtml += '<hr/>'
           shtml += '<center><img src="effondrement.png"></center>'
           shtml += '</div>'
@@ -893,9 +887,7 @@ let Fscene13 = function () { // Début Fscene13
 
 
          let Fscene22 = function () { // Début Fscene22
-          Fstop();
-          FpauseZIK()
-          // Jouer son splash.mp3
+          Fstop(),
           Fplay('water.mp3')
 
           let shtml = '<div>'
@@ -908,7 +900,7 @@ let Fscene13 = function () { // Début Fscene13
             // Bouton 
           'Utiliser le téléphone' : function() { $(this).on('dialogclose', Fscene022).dialog('close').dialog('destroy').remove() } ,
           'Ouvrir la porte':  function() { $('<div> La porte ne bouge pas. Essaye autre chose. (-30 sec) </div>') .dialog() },
-          'Voir le tableau électrique' : function() { $(this).on('dialogclose', Fscene23).dialog('close').dialog('destroy').remove() } ,
+          'Observer le tableau électrique' : function() { $(this).on('dialogclose', Fscene23).dialog('close').dialog('destroy').remove() } ,
           
           }
           oOption = {
@@ -928,7 +920,7 @@ let Fscene13 = function () { // Début Fscene13
           Fplay('alarme.mp3')
 
           let shtml = '<div>'
-          shtml += '<p> Le téléphone est directement relié au bureau des surveillants. Tu te fais repérer. </p>'
+          shtml += '<p> Le téléphone est directement relié au bureau des surveillants. Tu t\'es fait repérer. </p>'
           shtml += '<hr/>'
           shtml += '<center><img src="téléphone.png"></center>'
           shtml += '</div>'
@@ -948,9 +940,7 @@ let Fscene13 = function () { // Début Fscene13
         } // fin Fscene022
 
 let Fscene23 = function () { // Début Fscene23
-          Fstop();
-          FpauseZIK()
-          // Jouer son splash.mp3
+          Fstop(),
           Fplay('tictac.mp3')
 
           let shtml = '<div>'
@@ -979,9 +969,7 @@ let Fscene23 = function () { // Début Fscene23
         
 
   let Fscene023 = function () { // Début Fscene023
-          Fstop();
-          FpauseZIK()
-          // Jouer son splash.mp3
+          Fstop(),
           Fplay('incorrect.mp3')
 
           let shtml = '<div>'
@@ -1033,9 +1021,7 @@ let Fscene23 = function () { // Début Fscene23
         } // fin Fscene0023
 
         let Fscene24 = function () { // Début Fscene24
-          Fstop();
-          FpauseZIK()
-          // Jouer son splash.mp3
+          Fstop(),
           Fplay('bourdonnement.mp3')
 
           let shtml = '<div>'
@@ -1066,7 +1052,7 @@ let Fscene23 = function () { // Début Fscene23
   let Fscene024 = function () { // Début Fscene024
           Fstop();
           FpauseZIK()
-          // Jouer son splash.mp3
+       
           Fplay('électrocuté.mp3')
 
           let shtml = '<div>'
@@ -1090,9 +1076,7 @@ let Fscene23 = function () { // Début Fscene23
         } // fin Fscene024
 
   let Fscene25 = function () { // Début Fscene25
-          Fstop();
-          FpauseZIK()
-          // Jouer son splash.mp3
+          Fstop(),
           Fplay('passerelle.mp3')
 
           let shtml = '<div>'
@@ -1119,9 +1103,7 @@ let Fscene23 = function () { // Début Fscene23
         } // fin Fscene25 
 
          let Fscene26 = function () { // Début Fscene26
-          Fstop();
-          FpauseZIK()
-          // Jouer son splash.mp3
+          Fstop(),
           Fplay('tictac.mp3')
 
           let shtml = '<div>'
@@ -1138,7 +1120,7 @@ let Fscene23 = function () { // Début Fscene23
           }
           oOption = {
             buttons: oBouton,
-            title: 'Dernier dilemme',
+            title: 'Proche de la sortie',
             show: { effect: 'blind' },
             width: jsLargeur
           
@@ -1150,10 +1132,8 @@ let Fscene23 = function () { // Début Fscene23
 
 
   let Fscene026= function () { // Début Fscene026
-          Fstop();
-          FpauseZIK()
-          // Jouer son splash.mp3
-          Fplay('repéré2.mp3')
+          Fstop(),
+         Fplay('repéré2.mp3')
 
           let shtml = '<div>'
           shtml += '<p> En ouvrant la porte tu tombes nez à nez avec deux surveillants. </p>'
@@ -1176,13 +1156,11 @@ let Fscene23 = function () { // Début Fscene23
         } // fin Fscene026
 
 let Fscene27 = function () { // Début Fscene27
-          Fstop();
-          FpauseZIK()
-          // Jouer son splash.mp3
+          Fstop(),
           Fplay('victoire.mp3')
 
           let shtml = '<div>'
-          shtml += '<p> Bravo ! Tu as surmonté les obstacles et résolu les énigmes du sous-sol. Tu ouvres la trappe et respires enfin l’air frais. Tu t’es évadé de la prison Blackstone. Tu es libre !</p>'
+          shtml += '<p> Bravo ! Tu as surmonté les épreuves du sous-sol. </br>Tu ouvres la trappe et respires enfin l’air frais. Tu es libre !</p>'
           shtml += '<hr/>'
           shtml += '<center><img src="libre.png"></center>'
           shtml += '</div>'
@@ -1194,7 +1172,7 @@ let Fscene27 = function () { // Début Fscene27
           }
           oOption = {
             buttons: oBouton,
-            title: 'Libérable !',
+            title: 'WELDONE!',
             show: { effect: 'blind' },
              width: jsLargeur
           }
