@@ -809,7 +809,7 @@ let Fscene13 = function () { // Début Fscene13
           Fplay('alarme.mp3')
 
           let shtml = '<div>'
-          shtml += '<p> La porte s\'ouvre sur un ancien tunnel, mais un effondrement bloque le passage. Tu aperçois une ouverture entre les débris et une fissure laissant passer un courant d\'air.</p>'
+          shtml += '<p> La porte s\’ouvre sur un tunnel bloqué par un effondrement. Tu aperçois une ouverture entre les débris et une fissure d\’où provient un courant d\’air.</p>'
           shtml += '<hr/>'
           shtml += '<center><img src="débris.jpg"></center>'
           shtml += '</div>'
@@ -840,7 +840,7 @@ let Fscene13 = function () { // Début Fscene13
           let shtml = '<div>'
           shtml += '<p> Mauvaise réponse... </p>'
           shtml += '<hr/>'
-          shtml += '<center><img src="code.png"></center>'
+          shtml += '<center><img src="erreur.jpg"></center>'
           shtml += '</div>'
 
           oBouton = {
@@ -896,7 +896,7 @@ let Fscene13 = function () { // Début Fscene13
           Fplay('alarme.mp3')
 
           let shtml = '<div>'
-          shtml += '<p>Derrière les débris, tu découvres une ancienne salle technique. La porte de secours est verrouillée. À côté, tu aperçois un tableau électrique et un téléphone mural.</p>'
+          shtml += '<p>Derrière les débris, tu découvres une salle technique avec une porte de secours verrouillée, un tableau électrique et un téléphone mural. </p>'
           shtml += '<hr/>'
           shtml += '<center><img src="tech.png"></center>'
           shtml += '</div>'
@@ -951,9 +951,9 @@ let Fscene23 = function () { // Début Fscene23
           Fplay('alarme.mp3')
 
           let shtml = '<div>'
-          shtml += '<p> Tu découvres trois boutons symbolisés sur le tableau électrique. Résous l’énigme pour déverrouiller la porte de secours. Attention, tu n’as qu’une seule tentative ! " Mon nombre de côtés correspond à mon nombre de lettres, moins deux. "</p>'
+          shtml += '<p> Trois boutons symbolisés permettent de déverrouiller la porte. Une seule tentative ! " Mon nombre de côtés correspond à mon nombre de lettres, moins deux. "</p>'
           shtml += '<hr/>'
-          shtml += '<center><img src="code.png"></center>'
+          shtml += '<center><img src="énigme2.png"></center>'
           shtml += '</div>'
 
           oBouton = {
@@ -984,7 +984,7 @@ let Fscene23 = function () { // Début Fscene23
           let shtml = '<div>'
           shtml += '<p> Mauvaise réponse...  </p>'
           shtml += '<hr/>'
-          shtml += '<center><img src="repéré.png"></center>'
+          shtml += '<center><img src="carré.png"></center>'
           shtml += '</div>'
 
           oBouton = {
@@ -1011,7 +1011,7 @@ let Fscene23 = function () { // Début Fscene23
           let shtml = '<div>'
           shtml += '<p> Mauvaise réponse...  </p>'
           shtml += '<hr/>'
-          shtml += '<center><img src="repéré.png"></center>'
+          shtml += '<center><img src="triangle.png"></center>'
           shtml += '</div>'
 
           oBouton = {
@@ -1036,9 +1036,9 @@ let Fscene23 = function () { // Début Fscene23
           Fplay('alarme.mp3')
 
           let shtml = '<div>'
-          shtml += '<p> La porte s’ouvre sur un passage inondé. L’eau monte progressivement et un étrange bourdonnement se fait entendre. Au loin, tu aperçois une échelle et, près de toi, un câble suspendu.</p>'
+          shtml += '<p> La porte s\'ouvre sur un passage inondé. L\'eau monte et un étrange bourdonnement résonne. Tu aperçois une échelle au loin et un câble suspendu près de toi.</p>'
           shtml += '<hr/>'
-          shtml += '<center><img src="code.png"></center>'
+          shtml += '<center><img src="innondé.png"></center>'
           shtml += '</div>'
 
           oBouton = {
@@ -1069,7 +1069,7 @@ let Fscene23 = function () { // Début Fscene23
           let shtml = '<div>'
           shtml += '<p> L\'eau était électrifiée ! Tu es mort électrocuté. </p>'
           shtml += '<hr/>'
-          shtml += '<center><img src="repéré.png"></center>'
+          shtml += '<center><img src="mort.eau.png"></center>'
           shtml += '</div>'
 
           oBouton = {
@@ -1095,7 +1095,7 @@ let Fscene23 = function () { // Début Fscene23
           let shtml = '<div>'
           shtml += '<p> En tirant sur le câble, une passerelle métallique se déploie au-dessus de l’eau. De l’autre côté se trouve l’échelle. </p>'
           shtml += '<hr/>'
-          shtml += '<center><img src="code.png"></center>'
+          shtml += '<center><img src="passerelle.png"></center>'
           shtml += '</div>'
 
           oBouton = {
@@ -1108,6 +1108,7 @@ let Fscene23 = function () { // Début Fscene23
             buttons: oBouton,
             title: 'Dernier dilemme',
             show: { effect: 'blind' },
+            width: jsLargeur
           
           }
 
@@ -1121,9 +1122,9 @@ let Fscene23 = function () { // Début Fscene23
           Fplay('alarme.mp3')
 
           let shtml = '<div>'
-          shtml += '<p> Tu gravis l’échelle et arrives devant une trappe métallique. Tu aperçois la lumière de la lune. La liberté est proche, mais tu entends des voix de l’autre côté. </p>'
+          shtml += '<p> En haut de l\'échelle, tu découvres une trappe métallique. La liberté est proche, mais des voix se font entendre de l\'autre côté. </p>'
           shtml += '<hr/>'
-          shtml += '<center><img src="code.png"></center>'
+          shtml += '<center><img src="trappe.png"></center>'
           shtml += '</div>'
 
           oBouton = {
@@ -1136,6 +1137,7 @@ let Fscene23 = function () { // Début Fscene23
             buttons: oBouton,
             title: 'Dernier dilemme',
             show: { effect: 'blind' },
+            width: jsLargeur
           
           }
 
@@ -1153,7 +1155,7 @@ let Fscene23 = function () { // Début Fscene23
           let shtml = '<div>'
           shtml += '<p> En ouvrant la porte tu tombes nez à nez avec deux surveillants. </p>'
           shtml += '<hr/>'
-          shtml += '<center><img src="repéré.png"></center>'
+          shtml += '<center><img src="confrontation.png"></center>'
           shtml += '</div>'
 
           oBouton = {
@@ -1190,7 +1192,8 @@ let Fscene27 = function () { // Début Fscene27
           oOption = {
             buttons: oBouton,
             title: 'Libérable !',
-            show: { effect: 'blind' }
+            show: { effect: 'blind' },
+             width: jsLargeur
           }
 
           $(shtml).dialog(oOption)
