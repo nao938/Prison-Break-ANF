@@ -31,7 +31,8 @@
         // variables du jeu
         let jsLargeur = 380
          
-        let jsTemps = 600;
+        let jsTemps = 600
+        let jsChrono;
 
       $('body').append('<div id="idTemps">10:00</div>');
       $('#idTemps').css({
@@ -103,31 +104,45 @@
           oBT.on('click', FpauseZIK)
         } //fin FplayZIK
 
-       function Ftemps(Psecondes) {
-      jsTemps = Math.max(0, jsTemps - Psecondes);
 
-      let minutes = Math.floor(jsTemps / 60);
-      let secondes = jsTemps % 60;
+      function Ftemps(Psecondes) {
 
-      $('#idTemps').text(
-      String(minutes).padStart(2, '0') + ':' +
-      String(secondes).padStart(2, '0')
-      );
+    jsTemps = Math.max(0, jsTemps - Psecondes)
 
-       if (jsTemps === 0) {
-        FtempsEcoule();
-        return false;
+    let minutes = Math.floor(jsTemps / 60)
+    let secondes = jsTemps % 60
+
+    $('#idTemps').text(
+        String(minutes).padStart(2, '0') + ':' +
+        String(secondes).padStart(2, '0')
+    )
+
+    if (jsTemps === 0) {
+        clearInterval(jsChrono)
+        FtempsEcoule()
+        return false
     }
 
-    return true;
+    return true
 }
 
+let FdemarrerChrono = function () {
+
+    clearInterval(jsChrono)
+
+    jsChrono = setInterval(function () {
+        Ftemps(1)
+    }, 1000)
+
+}
 
  let FtempsEcoule = function () { // Début FtempsEcoule
+
+  clearInterval(jsChrono)
+
    $('.ui-dialog-content').dialog('destroy').remove()
-          Fstop()
-          FpauseZIK()
-          // Jouer son splash.mp3
+          Fstop(),
+          FpauseZIK(),
           Fplay('alarme.mp3')
 
           let shtml = '<div>'
@@ -157,9 +172,9 @@
         // Fscene2
 let Fscene2 = function () { // Début Fscene2
 
+        FdemarrerChrono()
         Fstop()
-          FplayZIK()  
-          // Jouer son splash.mp3
+          FplayZIK() 
           Fplay('tictac.mp3')
         
         
@@ -173,7 +188,7 @@ let Fscene2 = function () { // Début Fscene2
           oBouton = {
             // Bouton recommence
           'Tenter d\'ouvrir la porte ' : function() { $(this).on('dialogclose', Fscene02).dialog('close').dialog('destroy').remove() } ,
-          'Fouiller la cellule': function() { Ftemps (60) ;$(this).on('dialogclose', Fscene3).dialog('close').dialog('destroy').remove() } ,
+          'Fouiller la cellule': function() { ;$(this).on('dialogclose', Fscene3).dialog('close').dialog('destroy').remove() } ,
           'Examiner la serrure'  : function() { Ftemps (30) ; $('<div> Tu as remarqué que la serrure était fragile. Réessaye (-30sec) </div>').dialog() } ,
         }
 
@@ -189,6 +204,9 @@ let Fscene2 = function () { // Début Fscene2
 
 
  let Fscene02 = function () { // Début Fscene02
+
+        clearInterval(jsChrono)
+
           Fstop()
           FpauseZIK()
           // Jouer son splash.mp3
@@ -231,7 +249,7 @@ let Fscene3 = function() { // Début Fscene3
           oBouton = {
             // Bouton
           'Fouiller encore': function() {  Ftemps (60) ;$('<div> Tu ne trouves rien d\'autre. (-1min)</div>').dialog() },
-          'Tenter d\'ouvrir la porte'  :  function () {  Ftemps (30) ;$(this).on('dialogclose', Fscene4).dialog('close').dialog('destroy').remove()  },
+          'Tenter d\'ouvrir la porte'  :  function () { $(this).on('dialogclose', Fscene4).dialog('close').dialog('destroy').remove()  },
         }
 
           oOption = {
@@ -256,7 +274,7 @@ let Fscene4 = function () { // Début Fscene4
 
           oBouton = {
             // Bouton 
-          'Sortir' : function() { Ftemps (15) ;$(this).on('dialogclose', Fscene5).dialog('close').dialog('destroy').remove() } ,
+          'Sortir' : function() { $(this).on('dialogclose', Fscene5).dialog('close').dialog('destroy').remove() } ,
          
         }
 
@@ -284,8 +302,8 @@ let Fscene5 = function () { // Début Fscene5
 
           oBouton = {
             // Bouton 
-          'Se rendre bureau de surveillance ' : function() { Ftemps (90) ;$(this).on('dialogclose', Fscene6).dialog('close').dialog('destroy').remove() } ,
-          'Descendre au sous-sol ': function() { Ftemps (90) ;$(this).on('dialogclose', Fscene19).dialog('close').dialog('destroy').remove() } ,
+          'Se rendre bureau de surveillance ' : function() { $(this).on('dialogclose', Fscene6).dialog('close').dialog('destroy').remove() } ,
+          'Descendre au sous-sol ': function() { $(this).on('dialogclose', Fscene19).dialog('close').dialog('destroy').remove() } ,
         }
 
           oOption = {
@@ -312,7 +330,7 @@ let Fscene5 = function () { // Début Fscene5
           oBouton = {
             // Bouton 
           'Prendre les clés' : function() { $(this).on('dialogclose', Fscene06).dialog('close').dialog('destroy').remove() } ,
-          'Ouvrir l\'armoire': function() { Ftemps (10) ;$(this).on('dialogclose', Fscene8).dialog('close').dialog('destroy').remove() } ,
+          'Ouvrir l\'armoire': function() { $(this).on('dialogclose', Fscene8).dialog('close').dialog('destroy').remove() } ,
           'Faire les deux' : function() { $(this).on('dialogclose', Fscene006).dialog('close').dialog('destroy').remove() } ,
           }
           oOption = {
@@ -326,6 +344,9 @@ let Fscene5 = function () { // Début Fscene5
         } // fin Fscene6
 
   let Fscene06 = function () { // Début Fscene06
+
+       clearInterval(jsChrono)
+
           Fstop();
           FpauseZIK()
           // Jouer son splash.mp3
@@ -355,6 +376,8 @@ let Fscene5 = function () { // Début Fscene5
 
 
 let Fscene006 = function () { // Début Fscene006
+
+   clearInterval(jsChrono)
           Fstop();
           FpauseZIK()
           // Jouer son splash.mp3
@@ -396,7 +419,7 @@ let Fscene8 = function () { // Début Fscene8
 
           oBouton = {
             // Bouton 
-          'Prendre le badge' : function() { Ftemps (5) ;$(this).on('dialogclose', Fscene9).dialog('close').dialog('destroy').remove() } ,
+          'Prendre le badge' : function() { $(this).on('dialogclose', Fscene9).dialog('close').dialog('destroy').remove() } ,
           'Lire les documents' : function() { if (Ftemps(60) === false) {return}; $('<div> Cela ne t\'a pas aidé, tu as perdu 1min </div>') .dialog() }
           }
           oOption = {
@@ -422,7 +445,7 @@ let Fscene9 = function () { // Début Fscene8
           oBouton = {
             // Bouton 
           'Désactiver les caméras': function() { $(this).on('dialogclose', Fscene09).dialog('close').dialog('destroy').remove() } ,
-          'Continuer sans désactiver les caméras' : function() {if (Ftemps(10) === false) {return} $(this).on('dialogclose', Fscene10).dialog('close').dialog('destroy').remove() } ,
+          'Continuer sans désactiver les caméras' : function() { $(this).on('dialogclose', Fscene10).dialog('close').dialog('destroy').remove() } ,
           }
           oOption = {
             buttons: oBouton,
@@ -435,6 +458,8 @@ let Fscene9 = function () { // Début Fscene8
 
 
 let Fscene09 = function () { // Début Fscene09
+
+     clearInterval(jsChrono)
           Fstop();
           FpauseZIK()
           // Jouer son splash.mp3
@@ -475,7 +500,7 @@ let Fscene10 = function () { // Début Fscene10
 
           oBouton = {
             // Bouton 
-          'Sortir du bureau' : function() {if (Ftemps(60) === false) {return} $(this).on('dialogclose', Fscene11).dialog('close').dialog('destroy').remove() } , 
+          'Sortir du bureau' : function() { $(this).on('dialogclose', Fscene11).dialog('close').dialog('destroy').remove() } , 
           }
           oOption = {
             buttons: oBouton,
@@ -499,8 +524,8 @@ let Fscene11 = function () { // Début Fscene11
 
           oBouton = {
             // Bouton 
-          'Attendre que la caméra pivote' : function() { if (Ftemps(90) === false) {return} $(this).on('dialogclose', Fscene12).dialog('close').dialog('destroy').remove() } , 
-          'Emprunter la porte de service' : function() { if (Ftemps(70) === false) {return} $(this).on('dialogclose', Fscene16).dialog('close').dialog('destroy').remove() } , 
+          'Attendre que la caméra pivote' : function() { $(this).on('dialogclose', Fscene12).dialog('close').dialog('destroy').remove() } , 
+          'Emprunter la porte de service' : function() { $(this).on('dialogclose', Fscene16).dialog('close').dialog('destroy').remove() } , 
           'Aller vers l\'escalier' : function() { $(this).on('dialogclose', Fscene18).dialog('close').dialog('destroy').remove() } , 
           }
           oOption = {
@@ -527,7 +552,7 @@ let Fscene12 = function () { // Début Fscene12
 
           oBouton = {
             // Bouton 
-          'Cour extérieure' : function() { if (Ftemps(90) === false) {return} $(this).on('dialogclose', Fscene012).dialog('close').dialog('destroy').remove() } ,  
+          'Cour extérieure' : function() {  $(this).on('dialogclose', Fscene012).dialog('close').dialog('destroy').remove() } ,  
           }
           oOption = {
             buttons: oBouton,
@@ -569,6 +594,8 @@ let Fscene012 = function () { // Début Fscene012
 
 
 let Fscene13 = function () { // Début Fscene13
+
+   clearInterval(jsChrono)
           Fstop();
           FpauseZIK()
           // Jouer son splash.mp3
@@ -608,7 +635,7 @@ let Fscene13 = function () { // Début Fscene13
 
           oBouton = {
             // Bouton 
-          'Utiliser le badge' : function() {  if (Ftemps(15) === false) {return} $(this).on('dialogclose', Fscene15).dialog('close').dialog('destroy').remove() } , 
+          'Utiliser le badge' : function() {  $(this).on('dialogclose', Fscene15).dialog('close').dialog('destroy').remove() } , 
           'Ne pas utiliser le badge' : function() {  if (Ftemps(30) === false) {return}$('<div> Il faut faire quelque chose ! (-30 sec) </div>') .dialog() },
           'Retourner en arrière' : function() { if (Ftemps(60) === false) {return} $(this).on('dialogclose', Fscene012).dialog('close').dialog('destroy').remove() } 
           }
@@ -624,6 +651,8 @@ let Fscene13 = function () { // Début Fscene13
 
 
         let Fscene15 = function () { // Début Fscene11
+
+          clearInterval(jsChrono)
           Fstop();
           FpauseZIK()
           // Jouer son splash.mp3
@@ -667,7 +696,7 @@ let Fscene13 = function () { // Début Fscene13
 
           oBouton = {
             // Bouton 
-          'Prendre la lampe' : function() {  Ftemps (30) ;$(this).on('dialogclose', Fscene17).dialog('close').dialog('destroy').remove() } , 
+          'Prendre la lampe' : function() {   if (Ftemps(30) === false) {return};$(this).on('dialogclose', Fscene17).dialog('close').dialog('destroy').remove() } , 
           'Examiner le plan' : function() { $(this).on('dialogclose', Fscene017).dialog('close').dialog('destroy').remove() } , 
           'Sortir immédiatement' : function() { $(this).on('dialogclose', Fscene012).dialog('close').dialog('destroy').remove() } , 
           
@@ -695,7 +724,7 @@ let Fscene13 = function () { // Début Fscene13
 
           oBouton = {
             // Bouton 
-          'Sortir du local' : function() {  if (Ftemps(20) === false) {return}$(this).on('dialogclose', Fscene012).dialog('close').dialog('destroy').remove() } , 
+          'Sortir du local' : function() { $(this).on('dialogclose', Fscene012).dialog('close').dialog('destroy').remove() } , 
           }
           oOption = {
             buttons: oBouton,
@@ -707,6 +736,8 @@ let Fscene13 = function () { // Début Fscene13
         } // fin Fscene17
 
         let Fscene017 = function () { // Début Fscene017
+
+          clearInterval(jsChrono)
           Fstop();
           FpauseZIK()
           // Jouer son splash.mp3
@@ -734,6 +765,8 @@ let Fscene13 = function () { // Début Fscene13
 
 
         let Fscene18 = function () { // Début Fscene18
+
+          clearInterval(jsChrono)
           Fstop();
           FpauseZIK()
           // Jouer son splash.mp3
@@ -771,7 +804,7 @@ let Fscene13 = function () { // Début Fscene13
 
           oBouton = {
             // Bouton 
-          'S\'approcher de la porte' : function() { if (Ftemps(15) === false) {return}; $(this).on('dialogclose', Fscene20).dialog('close').dialog('destroy').remove() } ,
+          'S\'approcher de la porte' : function() { $(this).on('dialogclose', Fscene20).dialog('close').dialog('destroy').remove() } ,
           'Fouiller l\'armoire ': function() { if (Ftemps(30) === false) {return}$('<div> Il n\'y a rien dedans ! (-30 sec) </div>') .dialog() },
           'Déplacer les cartons': function() { $(this).on('dialogclose', Fscene019).dialog('close').dialog('destroy').remove() } 
           }
@@ -786,6 +819,8 @@ let Fscene13 = function () { // Début Fscene13
         } // fin Fscene19
 
     let Fscene019 = function () { // Début Fscene019
+
+      clearInterval(jsChrono)
           Fstop();
           FpauseZIK()
           // Jouer son splash.mp3
@@ -824,7 +859,7 @@ let Fscene13 = function () { // Début Fscene13
 
           oBouton = {
             // Bouton 
-          '606009' : function() { if (Ftemps(30) === false) {return} $(this).on('dialogclose', Fscene21).dialog('close').dialog('destroy').remove() } ,
+          '606009' : function() { $(this).on('dialogclose', Fscene21).dialog('close').dialog('destroy').remove() } ,
           '333309 ': function() { $(this).on('dialogclose', Fscene020).dialog('close').dialog('destroy').remove() },
           '303009': function() { $(this).on('dialogclose', Fscene020).dialog('close').dialog('destroy').remove() } 
           }
@@ -851,7 +886,7 @@ let Fscene13 = function () { // Début Fscene13
           oBouton = {
             // Bouton 
           'Déplacer les pierres' : function() { $(this).on('dialogclose', Fscene021).dialog('close').dialog('destroy').remove() } ,
-          'Se rapprocher de la fissure':  function() { if (Ftemps(15) === false) {return}$(this).on('dialogclose', Fscene22).dialog('close').dialog('destroy').remove() } ,
+          'Se rapprocher de la fissure':  function() { $(this).on('dialogclose', Fscene22).dialog('close').dialog('destroy').remove() } ,
           
           }
           oOption = {
@@ -866,6 +901,8 @@ let Fscene13 = function () { // Début Fscene13
 
 
          let Fscene020 = function () { // Début Fscene020
+
+          clearInterval(jsChrono)
           Fstop();
           FpauseZIK()
           // Jouer son splash.mp3
@@ -895,6 +932,8 @@ let Fscene13 = function () { // Début Fscene13
 
 
         let Fscene021 = function () { // Début Fscene020
+
+          clearInterval(jsChrono)
           Fstop();
           FpauseZIK()
           // Jouer son splash.mp3
@@ -937,7 +976,7 @@ let Fscene13 = function () { // Début Fscene13
             // Bouton 
           'Utiliser le téléphone' : function() { $(this).on('dialogclose', Fscene022).dialog('close').dialog('destroy').remove() } ,
           'Ouvrir la porte':  function() { if (Ftemps(30) === false) {return}; $('<div> La porte ne bouge pas. Essaye autre chose. (-30 sec) </div>') .dialog() },
-          'Observer le tableau électrique' : function() { Ftemps(30); $(this).on('dialogclose', Fscene23).dialog('close').dialog('destroy').remove() } ,
+          'Observer le tableau électrique' : function() { $(this).on('dialogclose', Fscene23).dialog('close').dialog('destroy').remove() } ,
           
           }
           oOption = {
@@ -951,6 +990,8 @@ let Fscene13 = function () { // Début Fscene13
         } // fin Fscene22
 
           let Fscene022 = function () { // Début Fscene022
+
+            clearInterval(jsChrono)
           Fstop();
           FpauseZIK()
           // Jouer son splash.mp3
@@ -990,7 +1031,7 @@ let Fscene23 = function () { // Début Fscene23
             // Bouton 
           'Triangle' : function() { $(this).on('dialogclose', Fscene0023).dialog('close').dialog('destroy').remove() } ,
           'Carré':  function() { $(this).on('dialogclose', Fscene023).dialog('close').dialog('destroy').remove() } ,
-          'Hexagone' : function() { if (Ftemps(30) === false) {return}$(this).on('dialogclose', Fscene24).dialog('close').dialog('destroy').remove() } 
+          'Hexagone' : function() { $(this).on('dialogclose', Fscene24).dialog('close').dialog('destroy').remove() } 
           
           }
           oOption = {
@@ -1006,6 +1047,8 @@ let Fscene23 = function () { // Début Fscene23
         
 
   let Fscene023 = function () { // Début Fscene023
+
+        clearInterval(jsChrono)
           Fstop(),
           Fplay('incorrect.mp3')
 
@@ -1031,6 +1074,8 @@ let Fscene23 = function () { // Début Fscene23
         } // fin Fscene023
 
          let Fscene0023 = function () { // Début Fscene0023
+
+          clearInterval(jsChrono)
           Fstop();
           FpauseZIK()
           // Jouer son splash.mp3
@@ -1069,7 +1114,7 @@ let Fscene23 = function () { // Début Fscene23
 
           oBouton = {
             // Bouton 
-          'Tirer sur le cable' : function() { if (Ftemps(30) === false) {return}$(this).on('dialogclose', Fscene25).dialog('close').dialog('destroy').remove() } ,
+          'Tirer sur le cable' : function() { $(this).on('dialogclose', Fscene25).dialog('close').dialog('destroy').remove() } ,
           'Traverser le passage':  function() { $(this).on('dialogclose', Fscene024).dialog('close').dialog('destroy').remove() }
           
           }
@@ -1087,6 +1132,8 @@ let Fscene23 = function () { // Début Fscene23
 
 
   let Fscene024 = function () { // Début Fscene024
+          
+          clearInterval(jsChrono)
           Fstop();
           FpauseZIK()
        
@@ -1126,7 +1173,7 @@ let Fscene23 = function () { // Début Fscene23
             // Bouton 
           'Nager dans l\'eau' : function() { $(this).on('dialogclose', Fscene024).dialog('close').dialog('destroy').remove() },
           'Courir sur la passerelle':  function() { $(this).on('dialogclose', Fscene025).dialog('close').dialog('destroy').remove() },
-          'Avancer lentement' : function() { if (Ftemps(60) === false) {return} $(this).on('dialogclose', Fscene26).dialog('close').dialog('destroy').remove() } 
+          'Avancer lentement' : function() { if (Ftemps(30) === false) {return} $(this).on('dialogclose', Fscene26).dialog('close').dialog('destroy').remove() } 
           }
           oOption = {
             buttons: oBouton,
@@ -1142,6 +1189,7 @@ let Fscene23 = function () { // Début Fscene23
 
         let Fscene025 = function () { // Début Fscene025
 
+          clearInterval(jsChrono)
           Fstop();
           FpauseZIK()
        
@@ -1182,7 +1230,7 @@ let Fscene23 = function () { // Début Fscene23
           oBouton = {
             // Bouton 
           'Ouvrir la trappe' : function() { $(this).on('dialogclose', Fscene026).dialog('close').dialog('destroy').remove() },
-          'Écouter la conversation':  function() { if (Ftemps(60) === false) {return} $(this).on('dialogclose', Fscene29).dialog('close').dialog('destroy').remove() },
+          'Écouter la conversation':  function() { $(this).on('dialogclose', Fscene29).dialog('close').dialog('destroy').remove() },
           'Redescendre de l\'échelle' : function() { if (Ftemps(60) === false) {return}$(this).on('dialogclose', Fscene25).dialog('close').dialog('destroy').remove() } 
           }
           oOption = {
@@ -1199,7 +1247,9 @@ let Fscene23 = function () { // Début Fscene23
 
 
   let Fscene026= function () { // Début Fscene026
-          Fstop(),
+
+      clearInterval(jsChrono)
+        Fstop(),
          Fplay('repéré2.mp3')
 
           let shtml = '<div>'
@@ -1235,10 +1285,10 @@ let Fscene23 = function () { // Début Fscene23
 
           oBouton = {
             // Bouton 
-          'E-S-O-N' : function() {  if (Ftemps(30) === false) {return} $('<div> Ça marche pas. Réessaye.(-30 sec) </div>') .dialog()  },
-          'N-E-S-O':  function() { if (Ftemps(60) === false) {return} $('<div> Ça marche pas. Réessaye.(-30 sec) </div>') .dialog() },
+          'E-S-O-N' : function() {   $('<div> Ça marche pas. Réessaye. </div>') .dialog()  },
+          'N-E-S-O':  function() { $('<div> Ça marche pas. Réessaye. </div>') .dialog() },
           'E-N-O-S' : function() { $(this).on('dialogclose', Fscene27).dialog('close').dialog('destroy').remove() },
-          'O-N-E-S' : function() {  if (Ftemps(60) === false) {return}$('<div> Ça marche pas. Réessaye.(-30 sec) </div>') .dialog() }
+          'O-N-E-S' : function() {  $('<div> Ça marche pas. Réessaye. </div>') .dialog() }
           }
           oOption = {
             buttons: oBouton,
@@ -1253,6 +1303,8 @@ let Fscene23 = function () { // Début Fscene23
 
 
 let Fscene27 = function () { // Début Fscene27
+
+          clearInterval(jsChrono)
           Fstop(),
           Fplay('victoire.mp3')
 
@@ -1281,7 +1333,7 @@ let Fscene27 = function () { // Début Fscene27
         // Debut de Fscene1 
         let Fscene1 = function () {
       
-
+        clearInterval(jsChrono)
           Fstop ();
           FstopZIK ();
           jsTemps = 600;
