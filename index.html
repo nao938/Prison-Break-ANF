@@ -230,8 +230,8 @@ let Fscene3 = function() { // Début Fscene3
 
           oBouton = {
             // Bouton
-          'Fouiller encore': function() {  Ftemps (30) ;$('<div> Tu ne trouves rien d\'autre. (-30sec)</div>').dialog() },
-          'Tenter d\'ouvrir la porte'  :  function () {  Ftemps (20) ;$(this).on('dialogclose', Fscene4).dialog('close').dialog('destroy').remove()  },
+          'Fouiller encore': function() {  Ftemps (60) ;$('<div> Tu ne trouves rien d\'autre. (-1min)</div>').dialog() },
+          'Tenter d\'ouvrir la porte'  :  function () {  Ftemps (30) ;$(this).on('dialogclose', Fscene4).dialog('close').dialog('destroy').remove()  },
         }
 
           oOption = {
@@ -397,7 +397,7 @@ let Fscene8 = function () { // Début Fscene8
           oBouton = {
             // Bouton 
           'Prendre le badge' : function() { Ftemps (5) ;$(this).on('dialogclose', Fscene9).dialog('close').dialog('destroy').remove() } ,
-          'Lire les documents' : function() {Ftemps (60) ; $('<div> Cela ne t\'a pas aidé, tu as perdu 1min </div>') .dialog() }
+          'Lire les documents' : function() { if (Ftemps(60) === false) {return}; $('<div> Cela ne t\'a pas aidé, tu as perdu 1min </div>') .dialog() }
           }
           oOption = {
             buttons: oBouton,
@@ -422,7 +422,7 @@ let Fscene9 = function () { // Début Fscene8
           oBouton = {
             // Bouton 
           'Désactiver les caméras': function() { $(this).on('dialogclose', Fscene09).dialog('close').dialog('destroy').remove() } ,
-          'Continuer sans désactiver les caméras' : function() { $(this).on('dialogclose', Fscene10).dialog('close').dialog('destroy').remove() } ,
+          'Continuer sans désactiver les caméras' : function() {if (Ftemps(10) === false) {return} $(this).on('dialogclose', Fscene10).dialog('close').dialog('destroy').remove() } ,
           }
           oOption = {
             buttons: oBouton,
@@ -475,7 +475,7 @@ let Fscene10 = function () { // Début Fscene10
 
           oBouton = {
             // Bouton 
-          'Sortir du bureau' : function() {Ftemps (30) ; $(this).on('dialogclose', Fscene11).dialog('close').dialog('destroy').remove() } , 
+          'Sortir du bureau' : function() {if (Ftemps(60) === false) {return} $(this).on('dialogclose', Fscene11).dialog('close').dialog('destroy').remove() } , 
           }
           oOption = {
             buttons: oBouton,
@@ -499,8 +499,8 @@ let Fscene11 = function () { // Début Fscene11
 
           oBouton = {
             // Bouton 
-          'Attendre que la caméra pivote' : function() { Ftemps (90) ;$(this).on('dialogclose', Fscene12).dialog('close').dialog('destroy').remove() } , 
-          'Emprunter la porte de service' : function() { Ftemps (60) ;$(this).on('dialogclose', Fscene16).dialog('close').dialog('destroy').remove() } , 
+          'Attendre que la caméra pivote' : function() { if (Ftemps(90) === false) {return} $(this).on('dialogclose', Fscene12).dialog('close').dialog('destroy').remove() } , 
+          'Emprunter la porte de service' : function() { if (Ftemps(70) === false) {return} $(this).on('dialogclose', Fscene16).dialog('close').dialog('destroy').remove() } , 
           'Aller vers l\'escalier' : function() { $(this).on('dialogclose', Fscene18).dialog('close').dialog('destroy').remove() } , 
           }
           oOption = {
@@ -527,7 +527,7 @@ let Fscene12 = function () { // Début Fscene12
 
           oBouton = {
             // Bouton 
-          'Cour extérieure' : function() { Ftemps (90) ;$(this).on('dialogclose', Fscene012).dialog('close').dialog('destroy').remove() } ,  
+          'Cour extérieure' : function() { if (Ftemps(90) === false) {return} $(this).on('dialogclose', Fscene012).dialog('close').dialog('destroy').remove() } ,  
           }
           oOption = {
             buttons: oBouton,
@@ -553,7 +553,7 @@ let Fscene012 = function () { // Début Fscene012
           oBouton = {
             // Bouton 
           'Traverser la cour' : function() { $(this).on('dialogclose', Fscene13).dialog('close').dialog('destroy').remove() } , 
-          'Avancer vers la porte métallique' : function() { Ftemps (20) ; $(this).on('dialogclose', Fscene14).dialog('close').dialog('destroy').remove() } , 
+          'Avancer vers la porte métallique' : function() {if (Ftemps(20) === false) {return} $(this).on('dialogclose', Fscene14).dialog('close').dialog('destroy').remove() } , 
           
           }
           oOption = {
@@ -608,9 +608,9 @@ let Fscene13 = function () { // Début Fscene13
 
           oBouton = {
             // Bouton 
-          'Utiliser le badge' : function() {  Ftemps (10) ;$(this).on('dialogclose', Fscene15).dialog('close').dialog('destroy').remove() } , 
-          'Ne pas utiliser le badge' : function() {  Ftemps (30) ;$('<div> Il faut faire quelque chose ! (-30 sec) </div>') .dialog() },
-          'Retourner en arrière' : function() {  Ftemps (60) ;$(this).on('dialogclose', Fscene012).dialog('close').dialog('destroy').remove() } 
+          'Utiliser le badge' : function() {  if (Ftemps(15) === false) {return} $(this).on('dialogclose', Fscene15).dialog('close').dialog('destroy').remove() } , 
+          'Ne pas utiliser le badge' : function() {  if (Ftemps(30) === false) {return}$('<div> Il faut faire quelque chose ! (-30 sec) </div>') .dialog() },
+          'Retourner en arrière' : function() { if (Ftemps(60) === false) {return} $(this).on('dialogclose', Fscene012).dialog('close').dialog('destroy').remove() } 
           }
           oOption = {
             buttons: oBouton,
@@ -695,7 +695,7 @@ let Fscene13 = function () { // Début Fscene13
 
           oBouton = {
             // Bouton 
-          'Sortir du local' : function() {  Ftemps (20) ;$(this).on('dialogclose', Fscene012).dialog('close').dialog('destroy').remove() } , 
+          'Sortir du local' : function() {  if (Ftemps(20) === false) {return}$(this).on('dialogclose', Fscene012).dialog('close').dialog('destroy').remove() } , 
           }
           oOption = {
             buttons: oBouton,
@@ -771,8 +771,8 @@ let Fscene13 = function () { // Début Fscene13
 
           oBouton = {
             // Bouton 
-          'S\'approcher de la porte' : function() { Ftemps(10); $(this).on('dialogclose', Fscene20).dialog('close').dialog('destroy').remove() } ,
-          'Fouiller l\'armoire ': function() { Ftemps(30); $('<div> Il n\'y a rien dedans ! (-30 sec) </div>') .dialog() },
+          'S\'approcher de la porte' : function() { if (Ftemps(15) === false) {return}; $(this).on('dialogclose', Fscene20).dialog('close').dialog('destroy').remove() } ,
+          'Fouiller l\'armoire ': function() { if (Ftemps(30) === false) {return}$('<div> Il n\'y a rien dedans ! (-30 sec) </div>') .dialog() },
           'Déplacer les cartons': function() { $(this).on('dialogclose', Fscene019).dialog('close').dialog('destroy').remove() } 
           }
           oOption = {
@@ -824,7 +824,7 @@ let Fscene13 = function () { // Début Fscene13
 
           oBouton = {
             // Bouton 
-          '606009' : function() { Ftemps(30); $(this).on('dialogclose', Fscene21).dialog('close').dialog('destroy').remove() } ,
+          '606009' : function() { if (Ftemps(30) === false) {return} $(this).on('dialogclose', Fscene21).dialog('close').dialog('destroy').remove() } ,
           '333309 ': function() { $(this).on('dialogclose', Fscene020).dialog('close').dialog('destroy').remove() },
           '303009': function() { $(this).on('dialogclose', Fscene020).dialog('close').dialog('destroy').remove() } 
           }
@@ -851,7 +851,7 @@ let Fscene13 = function () { // Début Fscene13
           oBouton = {
             // Bouton 
           'Déplacer les pierres' : function() { $(this).on('dialogclose', Fscene021).dialog('close').dialog('destroy').remove() } ,
-          'Se rapprocher de la fissure':  function() { Ftemps(10); $(this).on('dialogclose', Fscene22).dialog('close').dialog('destroy').remove() } ,
+          'Se rapprocher de la fissure':  function() { if (Ftemps(15) === false) {return}$(this).on('dialogclose', Fscene22).dialog('close').dialog('destroy').remove() } ,
           
           }
           oOption = {
@@ -936,7 +936,7 @@ let Fscene13 = function () { // Début Fscene13
           oBouton = {
             // Bouton 
           'Utiliser le téléphone' : function() { $(this).on('dialogclose', Fscene022).dialog('close').dialog('destroy').remove() } ,
-          'Ouvrir la porte':  function() { Ftemps(30); $('<div> La porte ne bouge pas. Essaye autre chose. (-30 sec) </div>') .dialog() },
+          'Ouvrir la porte':  function() { if (Ftemps(30) === false) {return}; $('<div> La porte ne bouge pas. Essaye autre chose. (-30 sec) </div>') .dialog() },
           'Observer le tableau électrique' : function() { Ftemps(30); $(this).on('dialogclose', Fscene23).dialog('close').dialog('destroy').remove() } ,
           
           }
@@ -990,7 +990,7 @@ let Fscene23 = function () { // Début Fscene23
             // Bouton 
           'Triangle' : function() { $(this).on('dialogclose', Fscene0023).dialog('close').dialog('destroy').remove() } ,
           'Carré':  function() { $(this).on('dialogclose', Fscene023).dialog('close').dialog('destroy').remove() } ,
-          'Hexagone' : function() { Ftemps(30);$(this).on('dialogclose', Fscene24).dialog('close').dialog('destroy').remove() } 
+          'Hexagone' : function() { if (Ftemps(30) === false) {return}$(this).on('dialogclose', Fscene24).dialog('close').dialog('destroy').remove() } 
           
           }
           oOption = {
@@ -1069,7 +1069,7 @@ let Fscene23 = function () { // Début Fscene23
 
           oBouton = {
             // Bouton 
-          'Tirer sur le cable' : function() { Ftemps(30); $(this).on('dialogclose', Fscene25).dialog('close').dialog('destroy').remove() } ,
+          'Tirer sur le cable' : function() { if (Ftemps(30) === false) {return}$(this).on('dialogclose', Fscene25).dialog('close').dialog('destroy').remove() } ,
           'Traverser le passage':  function() { $(this).on('dialogclose', Fscene024).dialog('close').dialog('destroy').remove() }
           
           }
@@ -1126,7 +1126,7 @@ let Fscene23 = function () { // Début Fscene23
             // Bouton 
           'Nager dans l\'eau' : function() { $(this).on('dialogclose', Fscene024).dialog('close').dialog('destroy').remove() },
           'Courir sur la passerelle':  function() { $(this).on('dialogclose', Fscene025).dialog('close').dialog('destroy').remove() },
-          'Avancer lentement' : function() { Ftemps(60); $(this).on('dialogclose', Fscene26).dialog('close').dialog('destroy').remove() } 
+          'Avancer lentement' : function() { if (Ftemps(60) === false) {return} $(this).on('dialogclose', Fscene26).dialog('close').dialog('destroy').remove() } 
           }
           oOption = {
             buttons: oBouton,
@@ -1182,8 +1182,8 @@ let Fscene23 = function () { // Début Fscene23
           oBouton = {
             // Bouton 
           'Ouvrir la trappe' : function() { $(this).on('dialogclose', Fscene026).dialog('close').dialog('destroy').remove() },
-          'Écouter la conversation':  function() { Ftemps(60) ; $(this).on('dialogclose', Fscene29).dialog('close').dialog('destroy').remove() },
-          'Redescendre de l\'échelle' : function() { Ftemps(60);$(this).on('dialogclose', Fscene25).dialog('close').dialog('destroy').remove() } 
+          'Écouter la conversation':  function() { if (Ftemps(60) === false) {return} $(this).on('dialogclose', Fscene29).dialog('close').dialog('destroy').remove() },
+          'Redescendre de l\'échelle' : function() { if (Ftemps(60) === false) {return}$(this).on('dialogclose', Fscene25).dialog('close').dialog('destroy').remove() } 
           }
           oOption = {
             buttons: oBouton,
