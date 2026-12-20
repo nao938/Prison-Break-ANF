@@ -31,10 +31,10 @@
         // variables du jeu
         let jsLargeur = 380
          
-        let jsTemps = 600
+        let jsTemps = 360
         let jsChrono;
 
-      $('body').append('<div id="idTemps">10:00</div>');
+      $('body').append('<div id="idTemps">6:00</div>');
       $('#idTemps').css({
       position: 'fixed',
       top: '20px',
@@ -353,7 +353,7 @@ let Fscene5 = function () { // Début Fscene5
           Fplay('repéré2.mp3')
 
           let shtml = '<div>'
-          shtml += '<p>En prenant les clés, tu les as accidentellement fait tombé ce qui a attiré les surveillants.</p>'
+          shtml += '<p>En prenant les clés, tu les as accidentellement fait tomber ce qui a attiré les surveillants.</p>'
           shtml += '<hr/>'
           shtml += '<center><img src="police2.jpg"></center>'
           shtml += '</div>'
@@ -384,7 +384,7 @@ let Fscene006 = function () { // Début Fscene006
           Fplay('repéré2.mp3')
 
           let shtml = '<div>'
-          shtml += '<p>En te précipitant, tu as renversé une tasse de café. A cause du bruit, les surveillants sont arrivés.</p>'
+          shtml += '<p>En te précipitant, tu as renversé une tasse de café. À cause du bruit, les surveillants sont arrivés.</p>'
           shtml += '<hr/>'
           shtml += '<center><img src="police2.jpg"></center>'
           shtml += '</div>'
@@ -1305,11 +1305,12 @@ let Fscene23 = function () { // Début Fscene23
 let Fscene27 = function () { // Début Fscene27
 
           clearInterval(jsChrono)
+          FpauseZIK(),
           Fstop(),
           Fplay('victoire.mp3')
 
           let shtml = '<div>'
-          shtml += '<p> Bravo ! Tu as surmonté les épreuves du sous-sol. </br>Tu ouvres la trappe et respires enfin l’air frais. Tu es libre !</p>'
+          shtml += '<p> Bravo ! Tu as surmonté toutes les épreuves du sous-sol. </br>Tu ouvres la trappe et respires enfin au grand air. Tu es libre !</p>'
           shtml += '<hr/>'
           shtml += '<center><img src="libre.png"></center>'
           shtml += '</div>'
@@ -1336,11 +1337,11 @@ let Fscene27 = function () { // Début Fscene27
         clearInterval(jsChrono)
           Fstop ();
           FstopZIK ();
-          jsTemps = 600;
+          jsTemps = 360;
           Ftemps (0);
 
           var shtml = '<div>'
-          shtml += '<p>Evadez-vous en <u>10 minutes</u> !<p>'
+          shtml += '<p>Evadez-vous en <u>6 minutes max</u> !<p>'
           shtml += '<hr/>'
           shtml += '<center><img src="prisonnier.jpg"></center>'
           shtml += '</div>'
