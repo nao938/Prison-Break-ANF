@@ -63,7 +63,7 @@
         let FstopZIK = function () {
           // Début fonction FstopZIK
           $('#idBTzik').remove()
-          $('#idZik').remove()
+          $('#idZIK').remove()
 
         } //fin FstopZIK
 
@@ -94,6 +94,7 @@
 
         // FplayZIK
         let FplayZIK = function () { // Début fonction FplayZIK
+          FstopZIK()
           let oAudio = $('<audio autoplay loop id="idZIK"><source src="musique_de_fond.mp3"></audio>')
           $('body').append(oAudio)
           $('#idBTzik').remove()
@@ -151,7 +152,7 @@ let Fscene2 = function () { // Début Fscene2
 
 
  let Fscene02 = function () { // Début Fscene02
-          Fstop();
+          Fstop()
           FpauseZIK()
           // Jouer son splash.mp3
           Fplay('fin.mp3')
@@ -1203,9 +1204,7 @@ let Fscene27 = function () { // Début Fscene27
 
         // Debut de Fscene1 
         let Fscene1 = function () {
-        $('audio').each(function(){ 
-          this.pause ();
-          this.currentTime=0;});
+      
 
           Fstop ();
           FstopZIK ();
