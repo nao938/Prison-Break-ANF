@@ -508,7 +508,7 @@ let Fscene012 = function () { // Début Fscene012
           Fplay('nuit.mp3')
 
           let shtml = '<div>'
-          shtml += '<p> Un projecteur balaie la cour. Le portail de sortie se trouve à quelques mettres et une porte métallique se trouve sur la gauche </p>'
+          shtml += '<p> Un projecteur balaie la cour. Le portail de sortie se trouve à quelques mettres et une porte métallique se trouve sur la gauche. </p>'
           shtml += '<hr/>'
           shtml += '<center><img src="cour.png"></center>'
           shtml += '</div>'
@@ -516,7 +516,7 @@ let Fscene012 = function () { // Début Fscene012
           oBouton = {
             // Bouton 
           'Traverser la cour' : function() { $(this).on('dialogclose', Fscene13).dialog('close').dialog('destroy').remove() } , 
-          'Examiner la porte metallique' : function() { $(this).on('dialogclose', Fscene14).dialog('close').dialog('destroy').remove() } , 
+          'Aller à la porte' : function() { $(this).on('dialogclose', Fscene14).dialog('close').dialog('destroy').remove() } , 
           
           }
           oOption = {
@@ -606,7 +606,8 @@ let Fscene13 = function () { // Début Fscene13
           oOption = {
             buttons: oBouton,
             title: 'Libérable !',
-            show: { effect: 'blind' }
+            show: { effect: 'blind' },
+            width: jsLargeur
           }
 
           $(shtml).dialog(oOption)
@@ -622,7 +623,7 @@ let Fscene13 = function () { // Début Fscene13
           Fplay('coeur.mp3')
 
           let shtml = '<div>'
-          shtml += '<p> Tu entres dans un local rempli de cartons. Tu aperçois une lampe torche et un plan d’évacuation. Soudain, tu entends des pas derrière toi. </p>'
+          shtml += '<p> Tu entres dans un local rempli de cartons et tu repères une lampe torche et un plan d\'évacuation. Soudain, des pas résonnent derrière toi. </p>'
           shtml += '<hr/>'
           shtml += '<center><img src="local.png"></center>'
           shtml += '</div>'
@@ -677,7 +678,7 @@ let Fscene13 = function () { // Début Fscene13
           let shtml = '<div>'
           shtml += '<p> Tu as mis trop de temps. Un surveillant est entré dans le local. </p>'
           shtml += '<hr/>'
-          shtml += '<center><img src="repéré.png"></center>'
+          shtml += '<center><img src="police2.jpg"></center>'
           shtml += '</div>'
 
           oBouton = {
@@ -758,7 +759,7 @@ let Fscene13 = function () { // Début Fscene13
           let shtml = '<div>'
           shtml += '<p> En déplçant les cartons tout c\'est effondré et les surveillants t\'ont attrapé ! </p>'
           shtml += '<hr/>'
-          shtml += '<center><img src="repéré.png"></center>'
+          shtml += '<center><img src="police2.jpg"></center>'
           shtml += '</div>'
 
           oBouton = {
@@ -783,9 +784,9 @@ let Fscene13 = function () { // Début Fscene13
           Fplay('tictac.mp3')
 
           let shtml = '<div>'
-          shtml += '<p> "Combien de fois apparaît le chiffre 9 lorsqu\'on écrit tous les nombres de 1 à 100 ? Multiplie ta réponse par 3, puis écrris le résultat deux fois de suite et termine par 09." </p>'
+          shtml += '<p> "Combien de fois apparaît le chiffre 9 lorsqu\'on écrit tous les nombres de 1 à 100 ? Multiplie ta réponse par 3, puis écris le résultat deux fois de suite et termine par 09." </p>'
           shtml += '<hr/>'
-          shtml += '<center><img src="code.png"></center>'
+          shtml += '<center><img src="digicode.png"></center>'
           shtml += '</div>'
 
           oBouton = {
@@ -796,7 +797,7 @@ let Fscene13 = function () { // Début Fscene13
           }
           oOption = {
             buttons: oBouton,
-            title: 'Enigme...',
+            title: 'Code de la porte',
             show: { effect: 'blind' },
              width: jsLargeur
           }
@@ -824,7 +825,7 @@ let Fscene13 = function () { // Début Fscene13
           }
           oOption = {
             buttons: oBouton,
-            title: 'Enigme réussi',
+            title: 'Enigme réussi !',
             show: { effect: 'blind' },
              width: jsLargeur
           }
@@ -907,7 +908,7 @@ let Fscene13 = function () { // Début Fscene13
             // Bouton 
           'Utiliser le téléphone' : function() { $(this).on('dialogclose', Fscene022).dialog('close').dialog('destroy').remove() } ,
           'Ouvrir la porte':  function() { $('<div> La porte ne bouge pas. Essaye autre chose. (-30 sec) </div>') .dialog() },
-          'S\'approcher du tableau électrique' : function() { $(this).on('dialogclose', Fscene23).dialog('close').dialog('destroy').remove() } ,
+          'Voir le tableau électrique' : function() { $(this).on('dialogclose', Fscene23).dialog('close').dialog('destroy').remove() } ,
           
           }
           oOption = {
@@ -929,7 +930,7 @@ let Fscene13 = function () { // Début Fscene13
           let shtml = '<div>'
           shtml += '<p> Le téléphone est directement relié au bureau des surveillants. Tu te fais repérer. </p>'
           shtml += '<hr/>'
-          shtml += '<center><img src="repéré.png"></center>'
+          shtml += '<center><img src="téléphone.png"></center>'
           shtml += '</div>'
 
           oBouton = {
@@ -953,7 +954,7 @@ let Fscene23 = function () { // Début Fscene23
           Fplay('tictac.mp3')
 
           let shtml = '<div>'
-          shtml += '<p> Trois boutons symbolisés permettent de déverrouiller la porte. Une seule tentative ! " Mon nombre de côtés correspond à mon nombre de lettres, moins deux. "</p>'
+          shtml += '<p> Trois boutons symbolisés permettent de déverrouiller la porte. Une seule tentative ! "Mon nombre de côtés correspond à mon nombre de lettres, moins deux."</p>'
           shtml += '<hr/>'
           shtml += '<center><img src="énigme2.png"></center>'
           shtml += '</div>'
@@ -1051,7 +1052,7 @@ let Fscene23 = function () { // Début Fscene23
           }
           oOption = {
             buttons: oBouton,
-            title: 'Enigme...',
+            title: 'Bien joué !',
             show: { effect: 'blind' },
             width: jsLargeur
           
