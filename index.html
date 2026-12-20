@@ -31,10 +31,10 @@
         // variables du jeu
         let jsLargeur = 380
          
-        let jsTemps = 360
+        let jsTemps = 300
         let jsChrono;
 
-      $('body').append('<div id="idTemps">6:00</div>');
+      $('body').append('<div id="idTemps">5:00</div>');
       $('#idTemps').css({
       position: 'fixed',
       top: '20px',
@@ -302,7 +302,7 @@ let Fscene5 = function () { // Début Fscene5
 
           oBouton = {
             // Bouton 
-          'Se rendre bureau de surveillance ' : function() { $(this).on('dialogclose', Fscene6).dialog('close').dialog('destroy').remove() } ,
+          'Se rendre au bureau de surveillance ' : function() { $(this).on('dialogclose', Fscene6).dialog('close').dialog('destroy').remove() } ,
           'Descendre au sous-sol ': function() { $(this).on('dialogclose', Fscene19).dialog('close').dialog('destroy').remove() } ,
         }
 
@@ -414,7 +414,7 @@ let Fscene8 = function () { // Début Fscene8
           let shtml = '<div>'
           shtml += '<p>Dans l\'armoire tu trouves plein de documents et un badge d’accès.</p>'
           shtml += '<hr/>'
-          shtml += '<center><img src="armoire.jpg"></center>'
+          shtml += '<center><img src="armoire.png"></center>'
           shtml += '</div>'
 
           oBouton = {
@@ -439,7 +439,7 @@ let Fscene9 = function () { // Début Fscene8
           let shtml = '<div>'
           shtml += '<p>Le badge te permet d’accéder aux caméras. Tu peux les désactiver pour avancer plus discrètement. </p>'
           shtml += '<hr/>'
-          shtml += '<center><img src="badge.jpg"></center>'
+          shtml += '<center><img src="badge.png"></center>'
           shtml += '</div>'
 
           oBouton = {
@@ -493,7 +493,7 @@ let Fscene10 = function () { // Début Fscene10
           Fplay('reussi.mp3')
 
           let shtml = '<div>'
-          shtml += '<p> Ouf ! Tu as évité de déclencher l\'alarme. Bon, il n\'y a plus rien dans le bureau.</p>'
+          shtml += '<p> Ouf ! Tu as évité de déclencher l\'alarme. Tu peux à présent sortir du bureau.</p>'
           shtml += '<hr/>'
           shtml += '<center><img src="sortie.png"></center>'
           shtml += '</div>'
@@ -545,7 +545,7 @@ let Fscene12 = function () { // Début Fscene12
           Fplay('reussi.mp3')
 
           let shtml = '<div>'
-          shtml += '<p> Tu as réussi à passer sans être repéré ! (-1min30)  </p>'
+          shtml += '<p> Tu as réussi à passer sans être repéré ! </p>'
           shtml += '<hr/>'
           shtml += '<center><img src="discret.jpg"></center>'
           shtml += '</div>'
@@ -659,7 +659,7 @@ let Fscene13 = function () { // Début Fscene13
           Fplay('victoire.mp3')
 
           let shtml = '<div>'
-          shtml += '<p> Bravo ! Grâce au badge récuperé précedemment tu as pu ouvrir la porte et sortir de la prison. </br> Tu es Libre !!</p>'
+          shtml += '<p> Bravo ! Grâce au badge récuperé précédemment tu as pu ouvrir la porte et sortir de la prison. </br> Tu es Libre !!</p>'
           shtml += '<hr/>'
           shtml += '<center><img src="libre.png"></center>'
           shtml += '</div>'
@@ -671,7 +671,7 @@ let Fscene13 = function () { // Début Fscene13
           }
           oOption = {
             buttons: oBouton,
-            title: 'WELDONE !',
+            title: 'WELL DONE !',
             show: { effect: 'blind' },
             width: jsLargeur
           }
@@ -696,7 +696,7 @@ let Fscene13 = function () { // Début Fscene13
 
           oBouton = {
             // Bouton 
-          'Prendre la lampe' : function() {   if (Ftemps(30) === false) {return};$(this).on('dialogclose', Fscene17).dialog('close').dialog('destroy').remove() } , 
+          'Prendre la lampe' : function() { $(this).on('dialogclose', Fscene17).dialog('close').dialog('destroy').remove() } , 
           'Examiner le plan' : function() { $(this).on('dialogclose', Fscene017).dialog('close').dialog('destroy').remove() } , 
           'Sortir immédiatement' : function() { $(this).on('dialogclose', Fscene012).dialog('close').dialog('destroy').remove() } , 
           
@@ -717,7 +717,7 @@ let Fscene13 = function () { // Début Fscene13
           Fplay('succes.mp3')
 
           let shtml = '<div>'
-          shtml += '<p> La lampe pourra peut-être te servir après. (-30sec) </p>'
+          shtml += '<p> La lampe pourra peut-être te servir après. </p>'
           shtml += '<hr/>'
           shtml += '<center><img src="lampe.jpg"></center>'
           shtml += '</div>'
@@ -1322,7 +1322,7 @@ let Fscene27 = function () { // Début Fscene27
           }
           oOption = {
             buttons: oBouton,
-            title: 'WELDONE!',
+            title: 'WELL DONE !',
             show: { effect: 'blind' },
              width: jsLargeur
           }
@@ -1337,11 +1337,11 @@ let Fscene27 = function () { // Début Fscene27
         clearInterval(jsChrono)
           Fstop ();
           FstopZIK ();
-          jsTemps = 360;
+          jsTemps = 300;
           Ftemps (0);
 
           var shtml = '<div>'
-          shtml += '<p>Evadez-vous en <u>6 minutes max</u> !<p>'
+          shtml += '<p>Evadez-vous en <u>5 minutes max</u> !<p>'
           shtml += '<hr/>'
           shtml += '<center><img src="prisonnier.jpg"></center>'
           shtml += '</div>'
